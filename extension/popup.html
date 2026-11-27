@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiempo en YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="dates.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <img src="icon.svg" width="36" height="36" alt="">
+    <h1>Tiempo en YouTube</h1>
+  </header>
+  <main>
+    <fieldset class="periods">
+      <legend class="sr-only">Período del resumen</legend>
+      <label><input type="radio" name="period" value="today" checked><span>Hoy</span></label>
+      <label><input type="radio" name="period" value="week"><span>Últimos 7 días</span></label>
+      <label><input type="radio" name="period" value="all"><span>Todo</span></label>
+    </fieldset>
+
+    <dl class="totals">
+      <div><dt>En YouTube</dt><dd id="site-time">—</dd></div>
+      <div><dt>Viendo vídeos</dt><dd id="video-time">—</dd></div>
+    </dl>
+
+    <section aria-labelledby="videos-heading">
+      <div class="section-title">
+        <h2 id="videos-heading">Vídeos vistos</h2>
+        <span id="count"></span>
+      </div>
+      <p id="status" role="status">Cargando actividad…</p>
+      <ol id="videos" class="videos"></ol>
+    </section>
+  </main>
+  <footer>Guardado en este perfil de Firefox</footer>
+
+  <template id="video-row">
+    <li>
+      <div class="details">
+        <a target="_blank" rel="noopener noreferrer"></a>
+        <span class="type"></span>
+      </div>
+      <span class="watched"></span>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Tiempo en YouTube",
+  "version": "1.0.0",
+  "description": "Consulta cuánto tiempo pasas en YouTube y qué vídeos ves.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tiempo-en-youtube@local",
+      "strict_min_version": "127.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage", "unlimitedStorage"],
+  "incognito": "not_allowed",
+  "icons": { "48": "icon.svg" },
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["dates.js", "content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Tiempo en YouTube",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  }
+}

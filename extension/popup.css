@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  background: #f8f7f2;
+  color: #252c26;
+  font: 14px/1.45 system-ui, sans-serif;
+  --muted: #535c53;
+  --line: #dedfd5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: min(370px, 100vw);
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 18px 12px;
+}
+
+h1, h2, p, dl, dd, ol { margin: 0; }
+h1 { font-size: 18px; letter-spacing: -.025em; }
+h2 { font-size: 15px; }
+main { padding: 0 18px 14px; }
+
+.periods {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  margin: 4px 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #eaece3;
+}
+
+.periods label { position: relative; cursor: pointer; }
+
+.periods span {
+  display: block;
+  padding: 6px 3px;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sr-only, .periods input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.periods input:checked + span {
+  background: #fff;
+  box-shadow: 0 1px 3px #252c261d;
+}
+
+:focus-visible, .periods input:focus-visible + span {
+  outline: 2px solid #356b35;
+  outline-offset: 2px;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #b8c4a7;
+}
+
+.totals div { padding: 12px; background: #e0eccf; }
+dt { font-size: 12px; font-weight: 600; }
+dd { font-size: 22px; font-weight: 750; letter-spacing: -.04em; }
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 16px 0 4px;
+}
+
+#count, #status, .type, footer { color: var(--muted); }
+
+#status { padding: 10px 0; }
+
+.videos {
+  max-height: 290px;
+  overflow: auto;
+  list-style: none;
+  padding: 0;
+}
+
+.videos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.videos li:last-child { border: 0; }
+.details { display: grid; gap: 2px; }
+
+a {
+  display: block;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a:hover { text-decoration: underline; }
+.type { font-size: 12px; overflow-wrap: anywhere; }
+.watched { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 9px 18px;
+  font-size: 11px;
+}
