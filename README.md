@@ -1,6 +1,6 @@
 # Tiempo en YouTube
 
-Extensión de Firefox que guarda en el perfil del navegador el tiempo que pasas en YouTube y lo que ves. Abre el panel desde el icono de la extensión para consultar hoy, los últimos siete días o todo el historial.
+Extensión de Firefox que guarda en el perfil del navegador el tiempo que pasas en YouTube y lo que ves. Abre el panel desde el icono de la extensión para consultar hoy, los últimos siete días o el mes en curso.
 
 ## Cargar en Firefox
 

@@ -18,13 +18,27 @@
       <legend class="sr-only">Período del resumen</legend>
       <label><input type="radio" name="period" value="today" checked><span>Hoy</span></label>
       <label><input type="radio" name="period" value="week"><span>Últimos 7 días</span></label>
-      <label><input type="radio" name="period" value="all"><span>Todo</span></label>
+      <label><input type="radio" name="period" value="month"><span>Este mes</span></label>
     </fieldset>
 
     <dl class="totals">
       <div><dt>En YouTube</dt><dd id="site-time">—</dd></div>
       <div><dt>Viendo vídeos</dt><dd id="video-time">—</dd></div>
     </dl>
+
+    <section id="daily-chart" aria-labelledby="daily-heading" hidden>
+      <div class="section-title">
+        <h2 id="daily-heading">Visualización por día</h2>
+      </div>
+      <ol id="daily-bars" class="chart-bars daily-bars" role="list" tabindex="0" aria-labelledby="daily-heading"></ol>
+    </section>
+
+    <section id="category-chart" aria-labelledby="category-heading" hidden>
+      <div class="section-title">
+        <h2 id="category-heading">Tiempo por categoría</h2>
+      </div>
+      <ol id="category-bars" class="chart-bars" role="list"></ol>
+    </section>
 
     <section aria-labelledby="videos-heading">
       <div class="section-title">
@@ -36,6 +50,14 @@
     </section>
   </main>
   <footer>Guardado en este perfil de Firefox</footer>
+
+  <template id="chart-row">
+    <li>
+      <span class="chart-label"></span>
+      <span class="watched"></span>
+      <div class="chart-track" aria-hidden="true"><div class="chart-fill"></div></div>
+    </li>
+  </template>
 
   <template id="video-row">
     <li>
