@@ -1,6 +1,7 @@
 "use strict";
 
 (() => {
+  const extensionApi = globalThis.browser ?? globalThis.chrome;
   const MAX_GAP_MS = 5000;
   const ID_PATTERN = /^[\w-]{11}$/;
   const pending = new Map();
@@ -34,27 +35,11 @@
     const video = { id, title: "", category: "", format: short ? "short" : "video" };
     if (section === "live") video.format = "live";
 
-    try {
-      const pagePlayer = player?.wrappedJSObject;
-      const data = pagePlayer?.getVideoData?.();
-      if (data?.video_id && data.video_id !== id) return null;
-      if (data?.video_id === id && typeof data.title === "string") video.title = data.title;
-      if (!short && data?.video_id === id && data.isLive === true) video.format = "live";
-
-      const response = pagePlayer?.getPlayerResponse?.();
-      for (const candidate of [response, window.wrappedJSObject?.ytInitialPlayerResponse]) {
-        const details = candidate?.videoDetails;
-        if (details?.videoId !== id) continue;
-        const metadata = candidate.microformat?.playerMicroformatRenderer;
-        if (!video.title && typeof details.title === "string") video.title = details.title;
-        if (!video.category && typeof metadata?.category === "string") video.category = metadata.category;
-        if (!short && (details.isLiveContent === true || metadata?.liveBroadcastDetails)) {
-          video.format = "live";
-        }
-      }
-    } catch {
-      // YouTube can replace its player while switching videos.
-    }
+    const metadata = playerMetadata(player, id);
+    if (metadata?.mismatch === true) return null;
+    if (typeof metadata?.title === "string") video.title = metadata.title;
+    if (typeof metadata?.category === "string") video.category = metadata.category;
+    if (!short && metadata?.live === true) video.format = "live";
 
     if (!video.title && short) {
       video.title = shortPlayer?.querySelector("h2, yt-shorts-video-title-view-model")?.textContent ?? "";
@@ -68,6 +53,34 @@
       }
     }
     return { element, video };
+  }
+
+  function playerMetadata(player, id) {
+    if (typeof readYouTubeTrackerMetadata === "function") {
+      return readYouTubeTrackerMetadata(player?.wrappedJSObject, window.wrappedJSObject, id);
+    }
+
+    // Chrome shares the DOM with the page but isolates its JavaScript objects.
+    const target = player ?? document;
+    let metadata;
+    function receive(event) {
+      if (typeof event.detail !== "string") return;
+      try {
+        metadata = JSON.parse(event.detail);
+      } catch {
+        // The page may dispatch its own events.
+      }
+    }
+    target.addEventListener("youtube-tracker:metadata-response", receive);
+    try {
+      target.dispatchEvent(new CustomEvent("youtube-tracker:metadata-request", {
+        bubbles: true,
+        detail: id
+      }));
+    } finally {
+      target.removeEventListener("youtube-tracker:metadata-response", receive);
+    }
+    return metadata;
   }
 
   function canonicalMatches(id) {
@@ -146,9 +159,9 @@
     const entries = [...pending.values()];
     pending.clear();
     try {
-      await browser.runtime.sendMessage({ type: "record", entries });
+      await extensionApi.runtime.sendMessage({ type: "record", entries });
     } catch {
-      // During a reload or shutdown Firefox can close the message channel.
+      // The browser can close the message channel during a reload or shutdown.
     } finally {
       sending = false;
       if (!active || document.hidden || !document.hasFocus()) void flush();

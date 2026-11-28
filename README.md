@@ -1,6 +1,6 @@
 # Tiempo en YouTube
 
-Extensión de Firefox que guarda en el perfil del navegador el tiempo que pasas en YouTube y lo que ves. Abre el panel desde el icono de la extensión para consultar hoy, los últimos siete días o todo el historial.
+Extensión para Firefox y Chrome que guarda en el perfil del navegador el tiempo que pasas en YouTube y lo que ves. Abre el panel desde el icono de la extensión para consultar hoy, los últimos siete días o todo el historial.
 
 ## Cargar en Firefox
 
@@ -9,6 +9,19 @@ Extensión de Firefox que guarda en el perfil del navegador el tiempo que pasas 
 3. Vuelve a cargar YouTube si ya lo tenías abierto. Abre **Tiempo en YouTube** desde el menú de extensiones para consultar la actividad.
 
 Firefox retira los complementos temporales al reiniciarse. Una instalación permanente en Firefox estándar requiere una versión firmada por Mozilla.
+
+## Cargar en Chrome
+
+Requiere Chrome 111 o posterior.
+
+1. Ejecuta `python3 scripts/build.py chrome` desde el repo.
+2. Abre `chrome://extensions` y activa **Modo de desarrollador**.
+3. Pulsa **Cargar descomprimida** y selecciona la carpeta `dist/chrome/`.
+4. Vuelve a cargar YouTube si ya lo tenías abierto y abre **Tiempo en YouTube** desde el menú de extensiones.
+
+## Preparar los paquetes
+
+Ejecuta `python3 scripts/build.py` para generar las carpetas `dist/chrome/` y `dist/firefox/` y un ZIP para cada navegador. Ambos paquetes toman su versión de `extension/manifest.json`. El historial se guarda por separado en cada perfil del navegador.
 
 ## Cómo se mide el tiempo
 

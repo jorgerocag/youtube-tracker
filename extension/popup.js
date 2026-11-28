@@ -1,5 +1,6 @@
 "use strict";
 
+const extensionApi = globalThis.browser ?? globalThis.chrome;
 const list = document.querySelector("#videos");
 const status = document.querySelector("#status");
 const template = document.querySelector("#video-row");
@@ -77,7 +78,7 @@ async function refresh() {
   const end = dayKey(today);
 
   try {
-    const data = await browser.storage.local.get(period === "today" ? end : null);
+    const data = await extensionApi.storage.local.get(period === "today" ? end : null);
     if (current !== refreshId) return;
     const days = Object.keys(data).sort()
       .filter(key => key.startsWith("day:") && (period === "all" || key >= start && key <= end))
@@ -91,7 +92,7 @@ async function refresh() {
 }
 
 periodPicker.addEventListener("change", refresh);
-browser.storage.onChanged.addListener((_changes, area) => {
+extensionApi.storage.onChanged.addListener((_changes, area) => {
   if (area === "local") void refresh();
 });
 void refresh();

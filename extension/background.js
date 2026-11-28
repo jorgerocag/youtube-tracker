@@ -1,19 +1,28 @@
 "use strict";
 
+const extensionApi = globalThis.browser ?? globalThis.chrome;
+
 // Serialize read-modify-write operations when multiple documents report a final sample.
 let writeQueue = Promise.resolve();
 
-browser.runtime.onMessage.addListener((message, sender) => {
+extensionApi.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type !== "record" || sender.frameId !== 0 || sender.tab?.incognito) return;
   if (!/^https:\/\/(?:www\.|m\.)?youtube\.com\//.test(sender.url ?? "")) return;
 
   const write = writeQueue.then(() => record(message.entries));
-  writeQueue = write.catch(error => console.error("No se pudo guardar la actividad", error));
-  return write;
+  writeQueue = write.then(
+    () => true,
+    error => {
+      console.error("No se pudo guardar la actividad", error);
+      return false;
+    }
+  );
+  void writeQueue.then(sendResponse);
+  return true;
 });
 
 async function record(entries) {
-  const days = await browser.storage.local.get(entries.map(entry => entry.key));
+  const days = await extensionApi.storage.local.get(entries.map(entry => entry.key));
   const updates = {};
   for (const { key, siteMs, videos } of entries) {
     const day = days[key] ?? { siteMs: 0, videos: {} };
@@ -30,5 +39,5 @@ async function record(entries) {
     }
     updates[key] = day;
   }
-  await browser.storage.local.set(updates);
+  await extensionApi.storage.local.set(updates);
 }

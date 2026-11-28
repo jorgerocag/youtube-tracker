@@ -17,7 +17,7 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*"],
-      "js": ["dates.js", "content.js"]
+      "js": ["dates.js", "player-metadata.js", "content.js"]
     }
   ],
   "action": {
